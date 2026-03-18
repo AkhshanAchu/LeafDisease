@@ -1,10 +1,10 @@
-# 🌿 PlantZoo Image Classification — Efficient Feature Selection via PSO / GWO
+# PlantZoo Image Classification — Efficient Feature Selection via PSO / GWO
 
 > A progressive deep learning pipeline achieving **98%+ accuracy** with **half the parameters** and faster inference, using metaheuristic optimization (PSO & GWO) for feature dimension selection.
 
 ---
 
-## 📌 Overview
+## Overview
 
 This project explores efficient plant disease classification on the **PlantVillage dataset**. The pipeline progressively reduces model complexity and feature dimensionality without sacrificing accuracy.
 
@@ -16,7 +16,7 @@ This project explores efficient plant disease classification on the **PlantVilla
 
 ---
 
-## 🗂️ Dataset
+## Dataset
 
 **PlantVillage Dataset** (via Kaggle)
 - 38 plant disease / healthy classes
@@ -25,7 +25,7 @@ This project explores efficient plant disease classification on the **PlantVilla
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 plantzoo/
@@ -59,7 +59,7 @@ plantzoo/
 
 ---
 
-## 🚀 Usage
+## Usage
 
 ### 1. Install dependencies
 
@@ -104,7 +104,7 @@ python run_gwo.py
 
 ---
 
-## 🔬 Pipeline Details
+## Pipeline Details
 
 ### Stage 1 — ResNet18 Fine-Tuning
 
@@ -133,7 +133,7 @@ A final MLP is trained on the selected dimensions using the full train+val set w
 
 ---
 
-## 📊 Results
+## Results
 
 ```
 Stage 1 (ResNet18)          →  92.67% | ~11.2M params | 3.004 ms GPU inference
@@ -142,14 +142,14 @@ Stage 3 (GWO/PSO + 31-dim)  →  98.93% | minimal params | 0.380 ms GPU inferenc
 ```
 
 **Key takeaways:**
-- ✅ 6%+ accuracy gain over the ResNet18 baseline
-- ✅ ~8× faster GPU inference vs ResNet18
-- ✅ Only 31 of 64 feature dimensions needed
-- ✅ Final head trained in minutes, not hours
+- 6%+ accuracy gain over the ResNet18 baseline
+- ~8× faster GPU inference vs ResNet18
+- Only 31 of 64 feature dimensions needed
+- Final head trained in minutes, not hours
 
 ---
 
-## 🧠 Why metaheuristic feature selection works here
+## Why metaheuristic feature selection works here
 
 Standard dimensionality reduction (PCA, t-SNE) is unsupervised and ignores class boundaries. PSO and GWO directly optimize for classification accuracy, efficiently searching the 2⁶⁴ possible feature subsets without brute force, and finding a task-aware compact representation from the learned CNN embeddings.
 
